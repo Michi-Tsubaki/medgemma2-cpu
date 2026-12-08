@@ -1,0 +1,25 @@
+[project]
+name = "medgemma2-cpu"
+version = "0.1.0"
+description = "A uv environment for running quantized MedGemma 2 E4B on CPU with LiteRT-LM."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Michitoshi Tsubaki", email = "tsubaki@jsk.t.u-tokyo.ac.jp" }
+]
+requires-python = "==3.12.*"
+dependencies = [
+    "huggingface-hub==2.6.0",
+    "litert-lm==0.20.1",
+]
+
+[project.scripts]
+medgemma2 = "medgemma2:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "medgemma2"
